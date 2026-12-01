@@ -3,6 +3,10 @@
 Each district uses the same 2019 ERA5 city point. Within a district the four
 course cases change one thing at a time: control, brighter roof, narrower
 street, and natural ventilation.
+
+Heating and cooling leave the model in W per m² of building footprint. The
+reported energy divides that value by the roof height, giving W and kWh per
+m³ of building. Sensible heat flux stays in W per m² of district.
 """
 
 import os
@@ -200,14 +204,21 @@ for district_id, district in DISTRICTS.items():
             quiet=True,
         )
         totals = annual_kwh(result)
+        height = params["urb_h_bld"]
         energy_rows.append({
             "district": district_id,
             "case": case_id,
+            "height_m": height,
             "HVAC_HEAT": totals["HVAC_HEAT"],
             "HVAC_COOL": totals["HVAC_COOL"],
             "total": totals.sum(),
+            "HVAC_HEAT_kWh_m3": totals["HVAC_HEAT"] / height,
+            "HVAC_COOL_kWh_m3": totals["HVAC_COOL"] / height,
+            "total_kWh_m3": totals.sum() / height,
         })
         local = local_frame(result)
+        local["HVAC_HEAT_Wm3"] = local["HVAC_HEAT"] / height
+        local["HVAC_COOL_Wm3"] = local["HVAC_COOL"] / height
         stored[district_id][case_id] = local
         grouped = local.groupby(local.index.month).mean()
         grouped.insert(0, "district", district_id)
@@ -222,6 +233,8 @@ figure_dir = OUT / "figures"
 district_dir.mkdir(parents=True, exist_ok=True)
 figure_dir.mkdir(parents=True, exist_ok=True)
 energy.to_csv(district_dir / "energy_kWh_m2.csv", index=False)
+energy[["district", "case", "height_m", "HVAC_HEAT_kWh_m3", "HVAC_COOL_kWh_m3", "total_kWh_m3"]].to_csv(
+    district_dir / "energy_kWh_m3.csv", index=False)
 monthly.to_csv(district_dir / "monthly_means.csv", index=False)
 
 parameter_rows = []
@@ -253,8 +266,8 @@ weeks = {
 district_ids = list(DISTRICTS)
 x = np.arange(len(district_ids))
 width = 0.18
-fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.4), sharey=True)
-for ax, column, title in zip(axes, ["HVAC_HEAT", "HVAC_COOL"], ["Heating", "Cooling"]):
+fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.4), sharey=False)
+for ax, column, title in zip(axes, ["HVAC_HEAT_kWh_m3", "HVAC_COOL_kWh_m3"], ["Heating", "Cooling"]):
     for i, case_id in enumerate(CASE_ORDER):
         values = [
             energy.loc[(energy.district == district_id) & (energy.case == case_id), column].iloc[0]
@@ -267,10 +280,10 @@ for ax, column, title in zip(axes, ["HVAC_HEAT", "HVAC_COOL"], ["Heating", "Cool
     ax.set_xticks(x)
     ax.set_xticklabels([DISTRICTS[key]["title"] for key in district_ids])
     ax.set_title(title)
-    ax.set_ylabel("kWh/m² of building footprint")
+    ax.set_ylabel("kWh/m³ of building")
     style_axes(ax)
 axes[0].legend(frameon=False, fontsize=8, loc="upper left")
-fig.suptitle("Johannesburg 2019 building energy", y=1.02)
+fig.suptitle("Johannesburg 2019 building energy per cubic metre", y=1.02)
 fig.tight_layout()
 fig.savefig(figure_dir / "annual_energy.png", bbox_inches="tight")
 plt.close(fig)
@@ -279,8 +292,8 @@ month_labels = ["J", "F", "M", "A", "M", "J", "J", "A", "S", "O", "N", "D"]
 month_fields = [
     ("T_CANYON", "Canyon air temperature (°C)"),
     ("H_TOWN", "Sensible heat flux (W/m² of district)"),
-    ("HVAC_HEAT", "Heating power (W/m² of footprint)"),
-    ("HVAC_COOL", "Cooling power (W/m² of footprint)"),
+    ("HVAC_HEAT_Wm3", "Heating power (W/m³ of building)"),
+    ("HVAC_COOL_Wm3", "Cooling power (W/m³ of building)"),
 ]
 fig, axes = plt.subplots(4, 1, figsize=(8.2, 9.2), sharex=True)
 for ax, (field, ylabel) in zip(axes, month_fields):
@@ -290,6 +303,8 @@ for ax, (field, ylabel) in zip(axes, month_fields):
                 color=DISTRICT_COLOR[district_id], label=DISTRICTS[district_id]["title"])
     ax.set_ylabel(ylabel, fontsize=9)
     style_axes(ax)
+    if field.startswith("HVAC"):
+        ax.set_ylim(bottom=0)
 axes[0].legend(frameon=False, ncol=3, fontsize=9)
 axes[-1].set_xticks(range(1, 13))
 axes[-1].set_xticklabels(month_labels)
@@ -301,8 +316,8 @@ plt.close(fig)
 week_fields = [
     ("T_CANYON", "Canyon air temperature (°C)"),
     ("H_TOWN", "Sensible heat flux (W/m²)"),
-    ("HVAC_HEAT", "Heating power (W/m²)"),
-    ("HVAC_COOL", "Cooling power (W/m²)"),
+    ("HVAC_HEAT_Wm3", "Heating power (W/m³)"),
+    ("HVAC_COOL_Wm3", "Cooling power (W/m³)"),
 ]
 for district_id in district_ids:
     for week_name, (week_start, week_end) in weeks.items():
@@ -313,6 +328,8 @@ for district_id in district_ids:
                 ax.plot(part.index, part[field], lw=1.2, color=CASE_COLOR[case_id], label=CASE_LABELS[case_id])
             ax.set_ylabel(ylabel, fontsize=9)
             style_axes(ax)
+            if field.startswith("HVAC"):
+                ax.set_ylim(bottom=0)
         axes[0].legend(frameon=False, ncol=4, fontsize=8)
         title = DISTRICTS[district_id]["title"]
         axes[0].set_title(f"{title}, {week_start:%d %b} to {week_end - pd.Timedelta(days=1):%d %b %Y}")
@@ -321,6 +338,6 @@ for district_id in district_ids:
         fig.savefig(figure_dir / f"{district_id}_{week_name}_week.png", bbox_inches="tight")
         plt.close(fig)
 
-print(energy.round(2).to_string(index=False))
+print(energy[["district", "case", "HVAC_HEAT_kWh_m3", "HVAC_COOL_kWh_m3", "total_kWh_m3"]].round(2).to_string(index=False))
 print("hot week", weeks["hot"][0].date(), weeks["cold"][0].date())
 print("saved", figure_dir)

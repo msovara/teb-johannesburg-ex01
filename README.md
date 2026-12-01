@@ -4,7 +4,15 @@ Three Johannesburg districts, driven by the same hourly ERA5 record for 2019, pl
 
 Weather is the supplied city point (−26.2041, 28.0473), local standard time UTC+2. Every district uses the same thermostat, 19 °C heating and 25 °C cooling, and a cooling coefficient of performance of 2.5. The districts are teaching descriptions inside the Stewart and Oke local-climate-zone ranges. They are not measured surveys of particular neighbourhoods.
 
-Within each district, three changes are applied one at a time. A brighter roof adds 0.40 to the roof albedo. A narrower street doubles the height-to-width ratio. Natural ventilation switches the building control from `NONE` to `AUTO`.
+Within each district, three changes are applied one at a time. A brighter roof adds 0.40 to the roof albedo. A narrower street doubles the height-to-width ratio and leaves the roof height unchanged. Natural ventilation switches the building control from `NONE` to `AUTO`.
+
+## Method
+
+TEB writes heating and cooling in watts per square metre of building footprint. That footprint value is divided by the roof height to report the demand per cubic metre of building:
+
+**kWh/m³ = kWh/m² of footprint ÷ roof height**, and the same division converts W/m² to W/m³.
+
+The roof heights are 6 m, 4 m and 24 m. The full height is treated as the conditioned volume above each square metre of footprint. Canyon air temperature stays in °C. Sensible heat flux stays in W/m² of district, because it is a surface flux rather than energy used inside the building. The footprint integrals are kept in `outputs/districts/energy_kWh_m2.csv`.
 
 ## Three districts
 
@@ -27,58 +35,54 @@ The township roof heat capacity is set to 0.50 MJ/m³/K as a lightweight-roof st
 
 ## Annual building energy, 2019
 
-Kilowatt-hours per square metre of building footprint.
+Kilowatt-hours per cubic metre of building.
 
-![Annual heating and cooling for three districts and four cases](outputs/figures/annual_energy.png)
-
-| District | Case | Heating | Cooling | Total |
-| --- | --- | ---: | ---: | ---: |
-| Northern suburb | Control | 29.90 | 6.06 | 35.96 |
-| Northern suburb | Brighter roof | 54.17 | 1.12 | 55.29 |
-| Northern suburb | Narrower street | 39.88 | 5.78 | 45.66 |
-| Northern suburb | Natural ventilation | 29.90 | 3.91 | 33.81 |
-| Township | Control | 47.92 | 6.75 | 54.67 |
-| Township | Brighter roof | 74.14 | 1.56 | 75.71 |
-| Township | Narrower street | 57.65 | 8.74 | 66.39 |
-| Township | Natural ventilation | 47.97 | 5.84 | 53.81 |
-| Inner city | Control | 32.19 | 44.58 | 76.77 |
-| Inner city | Brighter roof | 47.84 | 29.66 | 77.49 |
-| Inner city | Narrower street | 79.21 | 77.28 | 156.49 |
-| Inner city | Natural ventilation | 32.19 | 38.92 | 71.11 |
-
-Change from each district’s own control:
+![Annual heating and cooling per cubic metre](outputs/figures/annual_energy.png)
 
 | District | Case | Heating | Cooling | Total |
 | --- | --- | ---: | ---: | ---: |
-| Northern suburb | Brighter roof | +24.27 | −4.94 | +19.33 |
-| Northern suburb | Narrower street | +9.98 | −0.28 | +9.70 |
-| Northern suburb | Natural ventilation | 0.00 | −2.15 | −2.15 |
-| Township | Brighter roof | +26.22 | −5.19 | +21.04 |
-| Township | Narrower street | +9.73 | +1.99 | +11.72 |
-| Township | Natural ventilation | +0.05 | −0.91 | −0.86 |
-| Inner city | Brighter roof | +15.65 | −14.92 | +0.72 |
-| Inner city | Narrower street | +47.02 | +32.70 | +79.72 |
-| Inner city | Natural ventilation | 0.00 | −5.66 | −5.66 |
+| Northern suburb | Control | 4.98 | 1.01 | 5.99 |
+| Northern suburb | Brighter roof | 9.03 | 0.19 | 9.22 |
+| Northern suburb | Narrower street | 6.65 | 0.96 | 7.61 |
+| Northern suburb | Natural ventilation | 4.98 | 0.65 | 5.63 |
+| Township | Control | 11.98 | 1.69 | 13.67 |
+| Township | Brighter roof | 18.54 | 0.39 | 18.93 |
+| Township | Narrower street | 14.41 | 2.19 | 16.60 |
+| Township | Natural ventilation | 11.99 | 1.46 | 13.45 |
+| Inner city | Control | 1.34 | 1.86 | 3.20 |
+| Inner city | Brighter roof | 1.99 | 1.24 | 3.23 |
+| Inner city | Narrower street | 3.30 | 3.22 | 6.52 |
+| Inner city | Natural ventilation | 1.34 | 1.62 | 2.96 |
 
-The inner-city control uses about seven times as much cooling as the northern suburb, 44.58 against 6.06 kWh/m². The township uses the most heating, 47.92 kWh/m². Its description combines a light roof with compact low-rise streets, so that heating cannot be assigned to one parameter.
+Change from each district’s own control, still in kWh/m³:
 
-A brighter roof cuts cooling in every district, and it cuts the most in the inner city (−14.92 kWh/m²). In the two low-rise districts the extra heating is several times the cooling saved, so total energy rises. In the inner city the heating penalty nearly cancels the cooling saving, and total energy stays near 77 kWh/m².
+| District | Case | Heating | Cooling | Total |
+| --- | --- | ---: | ---: | ---: |
+| Northern suburb | Brighter roof | +4.05 | −0.82 | +3.22 |
+| Northern suburb | Narrower street | +1.66 | −0.05 | +1.62 |
+| Northern suburb | Natural ventilation | 0.00 | −0.36 | −0.36 |
+| Township | Brighter roof | +6.56 | −1.30 | +5.26 |
+| Township | Narrower street | +2.43 | +0.50 | +2.93 |
+| Township | Natural ventilation | +0.01 | −0.23 | −0.21 |
+| Inner city | Brighter roof | +0.65 | −0.62 | +0.03 |
+| Inner city | Narrower street | +1.96 | +1.36 | +3.32 |
+| Inner city | Natural ventilation | 0.00 | −0.24 | −0.24 |
 
-Natural ventilation is the only change that lowers total energy in all three districts. Heating is unchanged. The inner city saves the most cooling this way, 5.66 kWh/m².
+Per cubic metre, the township uses the most heating and the most total energy. The inner city uses the least of both. Cooling is much closer across the controls than a footprint comparison suggests: 1.01, 1.69 and 1.86 kWh/m³. The inner city’s large footprint cooling is the energy for 24 m of height.
 
-Narrowing the street is a small penalty in the suburb and the township. In the inner city it is the dominant result: height-to-width goes from 1.50 to 3.0, the street from 16 m to 8 m, and total energy roughly doubles, from 76.77 to 156.49 kWh/m².
+A brighter roof cuts cooling in every district and raises heating by more, so total energy per cubic metre rises. In the inner city the two changes nearly cancel. Natural ventilation is the only change that lowers total energy in all three districts, and it does so by cutting cooling with no change in heating. Narrowing the inner-city street from 16 m to 8 m raises its total from 3.20 to 6.52 kWh/m³. The same change is a smaller penalty in the suburb and the township.
 
 ## Control districts through the year
 
-![Monthly canyon temperature, sensible heat, heating and cooling for the three controls](outputs/figures/monthly_baselines.png)
+![Monthly canyon temperature, sensible heat, and heating and cooling per cubic metre](outputs/figures/monthly_baselines.png)
 
-Canyon air temperature stays close across the three controls. In January the means are 22.0 °C in the suburb, 22.6 °C in the township and 22.3 °C in the inner city. In July they are 10.7 °C, 11.7 °C and 11.9 °C. The sensible heat flux separates the districts much more clearly. January means are 75 W/m² in the suburb, 88 W/m² in the township and 141 W/m² in the inner city. July means are 7, 27 and 66 W/m².
+Canyon air temperature stays close across the three controls. In January the means are 22.0 °C in the suburb, 22.6 °C in the township and 22.3 °C in the inner city. In July they are 10.7 °C, 11.7 °C and 11.9 °C. January sensible heat flux, per square metre of district, is 75, 88 and 141 W/m². July values are 7, 27 and 66 W/m².
 
-Cooling in the low-rise districts is a warm-season residual of about 2 W/m² in January. Inner-city January cooling averages 12.4 W/m². All three controls heat in winter. July heating power is 19.8 W/m² in the suburb, 23.1 W/m² in the township and 22.0 W/m² in the inner city.
+Heating and cooling in this figure are per cubic metre. July heating averages 3.3 W/m³ in the suburb, 5.8 W/m³ in the township and 0.92 W/m³ in the inner city. January cooling averages 0.40, 0.53 and 0.52 W/m³.
 
 ## Warm and cold weeks
 
-The weeks are the warmest and coldest seven-day stretches of the ERA5 2 m air temperature in 2019: 18–24 October and 1–7 July. Times are local standard time.
+The weeks are the warmest and coldest seven-day stretches of the ERA5 2 m air temperature in 2019: 18–24 October and 1–7 July. Times are local standard time. Heating and cooling on these figures are W/m³. Sensible heat flux remains W/m² of district.
 
 ### Northern suburb
 
@@ -86,7 +90,7 @@ The weeks are the warmest and coldest seven-day stretches of the ERA5 2 m air te
 
 ![Northern suburb, 1–7 July 2019](outputs/figures/northern-suburb_cold_week.png)
 
-In the October week the canyon warms into the high 20s °C each afternoon and cooling follows the daylight, while heating stays off. The brighter roof is the lowest cooling and sensible-heat line. In the July week nights fall to about 0 °C in the canyon and heating is on throughout. The brighter roof sits above the control heating line. The four canyon-temperature lines stay close in both weeks.
+In the October week, cooling follows the daylight and heating stays off. The brighter roof is the lowest cooling curve. In the July week, heating is on through the cold nights, and the brighter roof sits above the control.
 
 ### Township
 
@@ -94,7 +98,7 @@ In the October week the canyon warms into the high 20s °C each afternoon and co
 
 ![Township, 1–7 July 2019](outputs/figures/township_cold_week.png)
 
-The township has the same seasonal split: cooling by day in October, heating by night in July. The brighter roof again lowers October cooling and raises July heating. The narrower street raises both the daytime sensible heat flux and the July heating peaks relative to the control.
+The township has the same seasonal split. The brighter roof lowers October cooling and raises July heating. The narrower street raises both the daytime sensible heat flux and the July heating peaks.
 
 ### Inner city
 
@@ -102,28 +106,26 @@ The township has the same seasonal split: cooling by day in October, heating by 
 
 ![Inner city, 1–7 July 2019](outputs/figures/inner-city_cold_week.png)
 
-October canyon afternoons reach about 33 °C. Cooling is on every day, and the narrower street is the upper curve, peaking near 65 W/m² against a control peak near 35 W/m². The brighter roof is the lower cooling curve and the lower sensible-heat curve. The canyon-temperature lines still lie almost on top of each other, so the large energy differences are not a large change in canyon air temperature. July is a heating week, with the narrower street and the brighter roof both above the control.
+October afternoons still reach about 33 °C in the canyon, and the four temperature lines stay together. Cooling is on every day. The narrower street is the upper curve, peaking near 2.7 W/m³, and the brighter roof is the lower curve, near 1.3 W/m³ at the control peak. July is a heating week. The narrower street and the brighter roof both sit above the control.
 
 ## Course default district
 
-The notebook’s own hypothetical low-rise street was run separately: 6 m roofs, height-to-width 0.40, building fraction 0.35, garden fraction 0.25, roof albedo 0.25.
+The notebook’s own hypothetical low-rise street was run separately: 6 m roofs, height-to-width 0.40, building fraction 0.35, garden fraction 0.25, roof albedo 0.25. The same height conversion puts that run in kWh/m³. Its interactive HTML files are still the notebook output in W per m² of footprint.
 
 | Configuration | Heating | Cooling | Total | Heating change | Cooling change |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Control | 21.99 | 8.69 | 30.68 | 0 | 0 |
-| Brighter roof | 38.76 | 2.43 | 41.19 | +16.77 | −6.26 |
-| Narrower street | 30.85 | 9.76 | 40.62 | +8.86 | +1.07 |
-| Natural ventilation | 22.00 | 5.89 | 27.89 | +0.00 | −2.80 |
-
-The interactive figures for that single district are `outputs/baseline_preview.html` and `outputs/comparison.html`.
+| Control | 3.67 | 1.45 | 5.11 | 0 | 0 |
+| Brighter roof | 6.46 | 0.41 | 6.87 | +2.80 | −1.04 |
+| Narrower street | 5.14 | 1.63 | 6.77 | +1.48 | +0.18 |
+| Natural ventilation | 3.67 | 0.98 | 4.65 | 0.00 | −0.47 |
 
 ## Files
 
-- `outputs/figures/` — the figures in this note
-- `outputs/districts/energy_kWh_m2.csv` — annual energy for the twelve runs
-- `outputs/districts/monthly_means.csv` — monthly means of canyon temperature, sensible heat, heating and cooling
+- `outputs/figures/` — the figures in this note, with heating and cooling per cubic metre
+- `outputs/districts/energy_kWh_m3.csv` — annual energy per cubic metre for the twelve runs
+- `outputs/districts/energy_kWh_m2.csv` — the same integrals per square metre of footprint, as written by the model
+- `outputs/districts/monthly_means.csv` — monthly means, including `HVAC_HEAT_Wm3` and `HVAC_COOL_Wm3`
 - `outputs/districts/parameters.csv` — the namelist values used for each district
-- `outputs/01_energy_kWh_m2.csv` — the course-default district
 
 ## Run again
 
@@ -133,4 +135,4 @@ The run needs the course repository, GNU Fortran, GNU Make, and the Python packa
 bash run_districts.sh
 ```
 
-`run_ex01.py` repeats only the course-default district. `run_districts.py` reads `TEB_COURSE`, `TEB_MODEL_ROOT` and `TEB_EXE`, and writes tables and figures under `TEB_EX01_OUT`.
+`run_districts.py` divides heating and cooling by roof height before it draws the figures. `replot_volume.py` redraws those figures from the saved model output without running TEB again. `run_ex01.py` repeats only the course-default district and leaves its tables in footprint units; the cubic-metre row above divides those published totals by 6 m.
