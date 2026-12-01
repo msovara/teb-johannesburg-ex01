@@ -1,0 +1,2 @@
+executable: /home/thethoovara/teb-jhb-work/build-137fb776225a/bin/TEB_offline_dev.exe
+baseline case: /home/thethoovara/teb-jhb-work/runs/fromERA5/ZA-Johannesburg/baseline

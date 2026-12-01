@@ -1,0 +1,13 @@
+&tebforcing
+    forc_step = 3600.0
+    forcing_path = 'input/'
+    hlev_teb = 10.0
+    lat_teb = -26.2041
+    lon_teb = 28.0473
+    nsteps = 8761
+    teb_day = 1
+    teb_hour = 0
+    teb_min = 0
+    teb_month = 1
+    teb_year = 2019
+/
