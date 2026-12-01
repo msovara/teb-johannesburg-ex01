@@ -1,6 +1,6 @@
 # Johannesburg TEB-MSU, Exercise 1
 
-Three Johannesburg districts, driven by the same hourly ERA5 record for 2019, plus the course default low-rise case. The model is [TEB-MSU](https://github.com/mkolennikova/TEB-MSU) revision `137fb776225a8a4df9ce7e6e08b873dcd92a67d8`. The exercise notebook is [Ex01_Getting_started.ipynb](https://github.com/mvarentsov/TEB-training-SAR-2026/blob/main/exercises/Ex01_Getting_started.ipynb), course checkout `a76c660`.
+Three Johannesburg districts, driven by the same hourly ERA5 record for 2019, plus the course default low-rise case. Notes for running the model are in [RUNNING.md](RUNNING.md). The model is [TEB-MSU](https://github.com/mkolennikova/TEB-MSU) revision `137fb776225a8a4df9ce7e6e08b873dcd92a67d8`. The exercise notebook is [Ex01_Getting_started.ipynb](https://github.com/mvarentsov/TEB-training-SAR-2026/blob/main/exercises/Ex01_Getting_started.ipynb), course checkout `a76c660`.
 
 Weather is the supplied city point (−26.2041, 28.0473), local standard time UTC+2. Every district uses the same thermostat, 19 °C heating and 25 °C cooling, and a cooling coefficient of performance of 2.5. The districts are teaching descriptions inside the Stewart and Oke local-climate-zone ranges. They are not measured surveys of particular neighbourhoods.
 
@@ -129,10 +129,4 @@ The notebook’s own hypothetical low-rise street was run separately: 6 m roofs,
 
 ## Run again
 
-The run needs the course repository, GNU Fortran, GNU Make, and the Python packages in the course `requirements.txt`.
-
-```sh
-bash run_districts.sh
-```
-
-`run_districts.py` divides heating and cooling by roof height before it draws the figures. `replot_volume.py` redraws those figures from the saved model output without running TEB again. `run_ex01.py` repeats only the course-default district and leaves its tables in footprint units; the cubic-metre row above divides those published totals by 6 m.
+The steps, the settings, and the output folders are in [RUNNING.md](RUNNING.md). On this computer, `wsl -d Ubuntu-22.04 -- bash run_districts.sh` repeats the twelve district simulations. `run_replot.sh` redraws the figures from saved output without running the model.
