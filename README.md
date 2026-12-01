@@ -1,6 +1,6 @@
 # Johannesburg TEB-MSU, Exercise 1
 
-Three Johannesburg districts, driven by the same hourly ERA5 record for 2019, plus the course default low-rise case. Notes for running the model are in [RUNNING.md](RUNNING.md). The Toulouse tower evaluation is in [EX02.md](EX02.md). The model is [TEB-MSU](https://github.com/mkolennikova/TEB-MSU) revision `137fb776225a8a4df9ce7e6e08b873dcd92a67d8`. The exercise notebook is [Ex01_Getting_started.ipynb](https://github.com/mvarentsov/TEB-training-SAR-2026/blob/main/exercises/Ex01_Getting_started.ipynb), course checkout `a76c660`.
+Three Johannesburg districts, driven by the same hourly ERA5 record for 2019, plus the course default low-rise case. Notes for running the model are in [RUNNING.md](RUNNING.md). The Toulouse tower evaluation is in [EX02.md](EX02.md). The historical-climate run is in [EX03.md](EX03.md). The model is [TEB-MSU](https://github.com/mkolennikova/TEB-MSU) revision `137fb776225a8a4df9ce7e6e08b873dcd92a67d8`. The exercise notebook is [Ex01_Getting_started.ipynb](https://github.com/mvarentsov/TEB-training-SAR-2026/blob/main/exercises/Ex01_Getting_started.ipynb), course checkout `a76c660`.
 
 Weather is the supplied city point (−26.2041, 28.0473), local standard time UTC+2. Every district uses the same thermostat, 19 °C heating and 25 °C cooling, and a cooling coefficient of performance of 2.5. The districts are teaching descriptions inside the Stewart and Oke local-climate-zone ranges. They are not measured surveys of particular neighbourhoods.
 

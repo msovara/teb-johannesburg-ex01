@@ -30,11 +30,12 @@ That runs the northern suburb, the township, and the inner city, each with the f
 | Command | What it runs |
 | --- | --- |
 | `run_districts.sh` | Three Johannesburg districts, twelve simulations, figures in kWh/m³ and W/m³ |
-| `run_ex02.sh` | Toulouse tower evaluation: control canyon wind and the Wang profile |
+| `run_ex02.sh` | Toulouse tower evaluation: five aerodynamic options |
+| `run_ex03a.sh` | Exercise 3a: three fixed Johannesburg districts over the full ERA5 record |
 | `run_wsl.sh` | The course-default low-rise district only, and the two interactive HTML figures |
 | `run_replot.sh` | Redraws the district figures from saved output. It does not run the model |
 
-`run_ex01.py` is the course-default run. `run_districts.py` is the three-district run. `replot_volume.py` only reads files that a district run has already written.
+`run_ex01.py` is the course-default run. `run_districts.py` is the three-district run. `replot_volume.py` only reads files that a district run has already written. `python replot_ex03a.py` redraws the Exercise 3a figures from `outputs/ex03` without running the model.
 
 ## What the shell scripts point at
 
