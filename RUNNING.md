@@ -30,6 +30,7 @@ That runs the northern suburb, the township, and the inner city, each with the f
 | Command | What it runs |
 | --- | --- |
 | `run_districts.sh` | Three Johannesburg districts, twelve simulations, figures in kWh/m³ and W/m³ |
+| `run_ex02.sh` | Toulouse tower evaluation: control canyon wind and the Wang profile |
 | `run_wsl.sh` | The course-default low-rise district only, and the two interactive HTML figures |
 | `run_replot.sh` | Redraws the district figures from saved output. It does not run the model |
 

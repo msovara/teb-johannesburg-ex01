@@ -1,0 +1,71 @@
+&tebopts
+    nvec = 1
+    dt = 300.0
+    teb_ctype_z0_town = '0.1H'
+    teb_ctype_zd_town = 'H/3'
+    teb_hroad_dir = 'UNIF'
+    teb_wall_opt = 'UNIF'
+    teb_ctype_wind = 'WANG'
+    teb_ctype_bem = 'BEM'
+    teb_lbem_ac = .true.
+    teb_ctype_natvent = 'AUTO'
+    teb_ctype_bem_cool = 'IDEAL'
+    teb_ctype_bem_heat = 'IDEAL'
+    teb_lgarden = .true.
+    teb_ctype_garden = 'PROXY_NEW'
+    teb_lgreenroof = .false.
+    teb_lsolar_panel = .false.
+    teb_lroad_irrig = .false.
+/
+
+&tebparams
+    teb_utc_hour = 1
+    urb_h_bld = 15.0
+    urb_fr_bld = 0.62
+    urb_h2w = 1.32
+    teb_road_dir = 0.0
+    teb_qi_bld_init = 0.0068794074
+    urb_alb_rf_so = 0.14880357174344896
+    urb_alb_rf_th = 0.03
+    urb_hcap_rf = 1580000.0
+    urb_hcon_rf = 1.15
+    urb_alb_rd_so = 0.08
+    urb_alb_rd_th = 0.04
+    urb_hcap_rd = 1740000.0
+    urb_hcon_rd = 0.82
+    urb_alb_wl_so = 0.24800595290574828
+    urb_alb_wl_th = 0.03
+    urb_hcap_wl = 1580000.0
+    urb_hcon_wl = 1.15
+    teb_frac_gz = 0.2
+    teb_tcool_target = 297.16
+    teb_theat_target = 292.16
+    teb_zresidential = 1.0
+    teb_dt_res = 0.0
+    teb_dt_off = 0.0
+    teb_bem_inf = 0.5
+    teb_bem_vent = 0.0
+    teb_bem_cop = 2.5
+    teb_cap_sys_rat = 100.0
+    teb_m_sys_rat = 0.0067
+    teb_cap_sys_heat = 90.0
+    ahf_traffic = 0.0
+    ahf_industry = 0.0
+    teb_fai = 0.3183098861837907, 0.3183098861837907, 0.3183098861837907,
+              0.3183098861837907, 0.3183098861837907, 0.3183098861837907,
+              0.3183098861837907, 0.3183098861837907
+    fr_garden = 0.1
+    urb_z0_gdn = 0.1
+    urb_alb_gdn = 0.15
+    urb_emis_gdn = 0.98
+    teb_frac_gr = 0.0
+    urb_z0_grf = 0.01
+    urb_alb_grf = 0.15
+    urb_emis_grf = 0.98
+    teb_fr_panel = 0.0
+    teb_rd_irrig_start_m = 6.0
+    teb_rd_irrig_end_m = 8.0
+    teb_rd_irrig_start_h = 6.0
+    teb_rd_irrig_end_h = 9.0
+    teb_rd_irrig_sum = 1.0
+/
